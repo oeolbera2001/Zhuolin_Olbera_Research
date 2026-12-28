@@ -37,7 +37,7 @@ for i = 1:length(vf_vec_reverseWFE)
     disp(vf_vec_reverseWFE(i))
     % Choose an interval [a,b] to look for a threshold.
     a = 1;
-    b = 30000;
+    b = 300000000;
     iter = 0; % Keeps track of iterations in the while loop
 
     % Initial conditions that change as vf changes
@@ -48,8 +48,8 @@ for i = 1:length(vf_vec_reverseWFE)
 
     % Reversal simulations using a and b as introduction values for Medea
     % mosquitoes.
-    a_int = medea_function(E1_WFE,E2_cut(i),E3_cut(i),F1_WFE + 0.5*a, F2_WFE, F3_WFE, M1_WFE + 0.5*a, M2_WFE, M3_WFE, tfinal, vf_vec_reverseWFE(i));
-    b_int = medea_function(E1_WFE,E2_cut(i),E3_cut(i),F1_WFE + 0.5*b,F2_WFE,F3_WFE,M1_WFE + 0.5*b,M2_WFE,M3_WFE,tfinal,vf_vec_reverseWFE(i));
+    a_int = medea_function(E1_WFE,E2_cut(i),E3_cut(i),F1_WFE, F2_WFE, F3_WFE, M1_WFE + a, M2_WFE, M3_WFE, tfinal, vf_vec_reverseWFE(i));
+    b_int = medea_function(E1_WFE,E2_cut(i),E3_cut(i),F1_WFE,F2_WFE,F3_WFE,M1_WFE + b,M2_WFE,M3_WFE,tfinal,vf_vec_reverseWFE(i));
     E2_a = a_int(:,9);
     E2_b = b_int(:,9);
     E3_a = a_int(:,10); 
@@ -70,7 +70,7 @@ for i = 1:length(vf_vec_reverseWFE)
 
     while (b-a) > tol && iter < max_iteration
         mid = (a + b) / 2;
-        mid_int = medea_function(E1_WFE,E2_cut(i),E3_cut(i),F1_WFE + 0.5*mid,F2_WFE,F3_WFE,M1_WFE + 0.5*mid,M2_WFE,M3_WFE,tfinal,vf_vec_reverseWFE(i));
+        mid_int = medea_function(E1_WFE,E2_cut(i),E3_cut(i),F1_WFE, F2_WFE, F3_WFE, M1_WFE +mid,M2_WFE,M3_WFE,tfinal,vf_vec_reverseWFE(i));
         E2_mid = mid_int(:,9);
         E3_mid = mid_int(:,10); 
 
